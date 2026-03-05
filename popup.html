@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chartink → TradingView</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 300px;
+      font-family: 'Segoe UI', sans-serif;
+      background: #0f1117;
+      color: #e0e0e0;
+      padding: 16px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .header .logo {
+      font-size: 1.3rem;
+    }
+    .header h1 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #a78bfa;
+    }
+    .header p {
+      font-size: 0.68rem;
+      color: #6b7280;
+    }
+
+    .status-box {
+      background: #1a1d27;
+      border: 1px solid #2d2f3e;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .status-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: #6b7280;
+    }
+    .status-dot.success { background: #10b981; }
+    .status-dot.error   { background: #ef4444; }
+    .status-dot.loading { background: #f59e0b; animation: pulse 1s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    .status-text {
+      font-size: 0.78rem;
+      color: #9ca3af;
+      line-height: 1.4;
+    }
+    .status-text strong { color: #e0e0e0; }
+
+    .preview-box {
+      background: #111318;
+      border: 1px solid #2d2f3e;
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      max-height: 100px;
+      overflow-y: auto;
+      font-size: 0.7rem;
+      color: #6ee7b7;
+      font-family: monospace;
+      word-break: break-all;
+      display: none;
+    }
+
+    .btn-group { display: flex; flex-direction: column; gap: 8px; }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      letter-spacing: 0.3px;
+    }
+    #btnScan {
+      background: #7c3aed;
+      color: white;
+    }
+    #btnScan:hover { background: #6d28d9; }
+    #btnScan:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    #btnCopy {
+      background: #065f46;
+      color: #6ee7b7;
+      display: none;
+    }
+    #btnCopy:hover { background: #047857; }
+    #btnCopy.copied {
+      background: #10b981;
+      color: white;
+    }
+
+    .format-hint {
+      margin-top: 10px;
+      font-size: 0.65rem;
+      color: #4b5563;
+      text-align: center;
+      line-height: 1.5;
+    }
+    .format-hint span { color: #7c3aed; }
+
+    .not-chartink {
+      text-align: center;
+      padding: 10px 0;
+      font-size: 0.78rem;
+      color: #6b7280;
+      line-height: 1.6;
+    }
+    .not-chartink a {
+      color: #7c3aed;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">📈</div>
+    <div>
+      <h1>Chartink → TradingView</h1>
+      <p>Copy scanned stocks to TV watchlist</p>
+    </div>
+  </div>
+
+  <div id="mainContent">
+    <div class="status-box">
+      <div class="status-dot" id="statusDot"></div>
+      <div class="status-text" id="statusText">Click "Scan Page" to extract stocks from the current Chartink screener.</div>
+    </div>
+
+    <div class="preview-box" id="previewBox"></div>
+    <div class="preview-box" id="debugBox" style="color:#6b7280;display:none;font-size:0.65rem;"></div>
+
+    <div class="btn-group">
+      <button id="btnScan">🔍 Scan Page</button>
+      <button id="btnCopy">📋 Copy to Clipboard</button>
+      <button id="btnDebug" style="background:#1f2937;color:#6b7280;margin-top:2px">🛠 Debug DOM</button>
+    </div>
+
+    <div class="format-hint">
+      Copies as: <span>NSE:RELIANCE,NSE:INFY,NSE:TCS...</span><br/>
+      Paste in TradingView → Watchlist → <strong>Import</strong>
+    </div>
+  </div>
+
+  <div id="notChartink" class="not-chartink" style="display:none">
+    ⚠️ This extension only works on<br/>
+    <a href="https://chartink.com/screener/" target="_blank">chartink.com/screener/</a> pages.<br/><br/>
+    Open a Chartink scanner, run your scan,<br/>then click the extension icon.
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

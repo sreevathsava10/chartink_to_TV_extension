@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Chartink → TradingView",
+  "version": "1.0",
+  "description": "Copy scanned NSE stocks from Chartink directly to TradingView watchlist format",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "clipboardWrite",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://chartink.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icon.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://chartink.com/screener/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "48": "icon.png"
+  }
+}
